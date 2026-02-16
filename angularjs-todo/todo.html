@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html ng-app="todoApp">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Task Manager</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body ng-controller="TodoController" ng-class="{'dark': darkMode}">
+
+<div class="container">
+
+    <div class="top-bar">
+        <h1>🚀 Smart Task Manager</h1>
+        <div>
+            <button ng-click="toggleDark()">🌙</button>
+            <button ng-click="logout()">Logout</button>
+        </div>
+    </div>
+
+    <!-- Add Task -->
+    <div class="input-section">
+        <input type="text" ng-model="newTask" placeholder="Task">
+        <input type="date" ng-model="newDate">
+
+        <select ng-model="newCategory">
+            <option value="Work">Work</option>
+            <option value="Personal">Personal</option>
+            <option value="Study">Study</option>
+        </select>
+
+        <button ng-click="addTask()">Add</button>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" ng-style="{'width': progress() + '%'}">
+            {{progress() | number:0}}%
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters">
+        <button ng-click="filterType='all'">All</button>
+        <button ng-click="filterType='active'">Active</button>
+        <button ng-click="filterType='completed'">Completed</button>
+    </div>
+
+    <!-- Task List -->
+    <ul>
+        <li ng-repeat="task in tasks | filter:taskFilter"
+            ng-class="{'completed': task.completed, 'overdue': isOverdue(task)}">
+
+            <input type="checkbox" ng-model="task.completed" ng-change="saveTasks()">
+
+            <div ng-if="!task.editing">
+                <strong>{{task.title}}</strong>
+                <small>📅 {{task.date | date:'mediumDate'}}</small>
+                <span class="category">{{task.category}}</span>
+            </div>
+
+            <div ng-if="task.editing">
+                <input type="text" ng-model="task.title">
+                <input type="date" ng-model="task.date">
+            </div>
+
+            <div>
+                <button ng-if="!task.editing" ng-click="task.editing=true">✏️</button>
+                <button ng-if="task.editing" ng-click="task.editing=false; saveTasks()">💾</button>
+                <button ng-click="deleteTask($index)">❌</button>
+            </div>
+
+        </li>
+    </ul>
+
+    <div class="summary">
+        Total: {{tasks.length}} |
+        Completed: {{completedCount()}}
+    </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

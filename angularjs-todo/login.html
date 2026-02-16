@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html ng-app="todoApp">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body ng-controller="LoginController">
+    <canvas id="particleCanvas"></canvas>
+
+
+<div class="login-box">
+    <h2>🔐 Login</h2>
+
+    <input type="text" ng-model="username" placeholder="Username">
+    <input type="password" ng-model="password" placeholder="Password">
+
+    <button ng-click="login()">Login</button>
+    <p class="error">{{error}}</p>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
